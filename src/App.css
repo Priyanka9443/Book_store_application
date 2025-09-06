@@ -1,38 +1,190 @@
+/* Add this to your App.css file */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: url('/public/images/ai.png') no-repeat center center fixed; /* Background image */
+  background-size: cover; /* Make the image cover the entire background */
+  /* Alternatively, use a solid color background */
+  /* background: black; */
+}
+
 .App {
   text-align: center;
+  color: white; /* Make text white to contrast against the dark background */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.slider-container {
+  position: relative;
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    background: url('/public/images/image1.jpg') no-repeat center center; /* Background image for slider */
+    background-size: cover; /* Ensure the background image covers the entire container */
+    border-radius: 15px; /* Rounded corners */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+.decorative-image {
+  position: absolute;
+  top: -50px; /* Adjust as needed */
+  right: -50px; /* Adjust as needed */
+  width: 100px; /* Adjust as needed */
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.book-rows-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  margin: 20px 0;
+}
+
+.book-row {
+  display: flex;
+  flex-wrap: wrap; /* Wrap books to the next line if necessary */
+  justify-content: center; /* Center the books */
+  margin: 20px 0;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+.book-item {
+  flex: 1 0 18%; /* Flex basis at 18% to fit approximately 5 books in a row */
+  margin: 10px;
+  padding: 10px;
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.book-item img {
+  width: 100px; /* Adjust the width as needed */
+  height: 150px; /* Set a height to maintain aspect ratio */
+  object-fit: cover; /* Ensure the image covers the area without distortion */
+  border-radius: 5px;
+}
+
+.book-item h3 {
+  margin-top: 10px;
+  font-size: 1.2em; /* Adjust the font size as needed */
+  color: #003366;
+}
+
+.book-item p {
+  color: #555;
+  font-size: 1em; /* Adjust the font size as needed */
+}
+
+.book-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* More pronounced shadow on hover */
+}
+/* App.css */
+.view-more-button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #003366;
   color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.view-more-button:hover {
+  background-color: #002
+}
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  width: 40px;
+  height: 40px;
+  background: rgba(33, 115, 202, 0.6);
+  border-radius: 50%;
+  animation: rise 10s infinite ease-in-out;
+  opacity: 0.6;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.bubble:nth-child(1) {
+  left: 10%;
+  width: 20px;
+  height: 20px;
+  animation-duration: 8s;
+}
+
+.bubble:nth-child(2) {
+  left: 20%;
+  width: 30px;
+  height: 30px;
+  animation-duration: 10s;
+}
+
+.bubble:nth-child(3) {
+  left: 30%;
+  width: 15px;
+  height: 15px;
+  animation-duration: 12s;
+}
+
+.bubble:nth-child(4) {
+  left: 40%;
+  width: 25px;
+  height: 25px;
+  animation-duration: 14s;
+}
+
+.bubble:nth-child(5) {
+  left: 50%;
+  width: 35px;
+  height: 35px;
+  animation-duration: 16s;
+}
+
+.bubble:nth-child(6) {
+  left: 60%;
+  width: 20px;
+  height: 20px;
+  animation-duration: 18s;
+}
+
+.bubble:nth-child(7) {
+  left: 70%;
+  width: 25px;
+  height: 25px;
+  animation-duration: 20s;
+}
+
+.bubble:nth-child(8) {
+  left: 80%;
+  width: 30px;
+  height: 30px;
+  animation-duration: 22s;
+}
+
+.bubble:nth-child(9) {
+  left: 90%;
+  width: 40px;
+  height: 40px;
+  animation-duration: 24s;
+}
+
+@keyframes rise {
+  0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.6;
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+      opacity: 0.8;
+  }
+  100% {
+      transform: translateY(-1000px) scale(1.5);
+      opacity: 0;
   }
 }
+
